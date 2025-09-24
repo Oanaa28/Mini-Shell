@@ -322,13 +322,11 @@ int parse_command(command_t *c, int level, command_t *father)
 	switch (c->op) {
 	case OP_SEQUENTIAL:
 		/* TODO: Execute the commands one after the other. */
-		level = level + 1;
 		parse_command(c->cmd1, level, c);
 		return parse_command(c->cmd2, level, c);
 
 	case OP_PARALLEL:
 		/* TODO: Execute the commands simultaneously. */
-		level = level + 1;
 		int ret = run_in_parallel(c->cmd1, c->cmd2, level, c);
 		return ret;
 
@@ -336,7 +334,6 @@ int parse_command(command_t *c, int level, command_t *father)
 		/* TODO: Execute the second command only if the first one
 		 * returns non zero.
 		 */
-		level = level + 1;
 		int ret1 = parse_command(c->cmd1, level, c);
 
 		if (ret1 != 0)
@@ -347,7 +344,6 @@ int parse_command(command_t *c, int level, command_t *father)
 		/* TODO: Execute the second command only if the first one
 		 * returns zero.
 		 */
-		level = level + 1;
 		ret1 = parse_command(c->cmd1, level, c);
 		if (ret1 == 0)
 			return parse_command(c->cmd2, level, c);
@@ -357,7 +353,6 @@ int parse_command(command_t *c, int level, command_t *father)
 		/* TODO: Redirect the output of the first command to the
 		 * input of the second.
 		 */
-		level = level + 1;
 		return run_on_pipe(c->cmd1, c->cmd2, level, c);
 
 	default:
